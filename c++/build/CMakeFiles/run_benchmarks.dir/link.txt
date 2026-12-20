@@ -1,0 +1,1 @@
+/usr/bin/c++ --coverage CMakeFiles/run_benchmarks.dir/benchmarks/bench_structures.cpp.o -o run_benchmarks  libstructures.a /usr/lib/x86_64-linux-gnu/libbenchmark.so.1.8.3 

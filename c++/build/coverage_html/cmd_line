@@ -1,0 +1,1 @@
+genhtml build/coverage_clean.info --output-directory build/coverage_html --ignore-errors inconsistent

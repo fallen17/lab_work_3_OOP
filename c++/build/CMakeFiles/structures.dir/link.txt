@@ -1,0 +1,2 @@
+/usr/bin/ar qc libstructures.a CMakeFiles/structures.dir/src/stack.cpp.o CMakeFiles/structures.dir/src/queue.cpp.o CMakeFiles/structures.dir/src/array.cpp.o CMakeFiles/structures.dir/src/single_list.cpp.o CMakeFiles/structures.dir/src/list.cpp.o CMakeFiles/structures.dir/src/AVL.cpp.o CMakeFiles/structures.dir/src/hash_chaining.cpp.o
+/usr/bin/ranlib libstructures.a

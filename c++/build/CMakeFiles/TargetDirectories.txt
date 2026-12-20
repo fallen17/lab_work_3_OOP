@@ -1,0 +1,5 @@
+/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build/CMakeFiles/structures.dir
+/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build/CMakeFiles/run_tests.dir
+/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build/CMakeFiles/run_benchmarks.dir
+/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build/CMakeFiles/edit_cache.dir
+/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build/CMakeFiles/rebuild_cache.dir

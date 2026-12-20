@@ -1,0 +1,1 @@
+/usr/bin/c++ --coverage CMakeFiles/run_tests.dir/tests/test_structures.cpp.o -o run_tests  libstructures.a /usr/lib/x86_64-linux-gnu/libgtest_main.a /usr/lib/x86_64-linux-gnu/libgtest.a 
