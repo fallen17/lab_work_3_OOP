@@ -1,0 +1,14 @@
+[package]
+name = "dbms"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "dbms"
+path = "src/main.rs"
+
+[[bin]]
+name = "bench"
+path = "src/bin/bench.rs"
+
+[dependencies]
