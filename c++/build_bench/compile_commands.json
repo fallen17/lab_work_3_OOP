@@ -1,0 +1,56 @@
+[
+{
+  "directory": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build_bench",
+  "command": "/usr/bin/c++  -I/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/include -O3 -DNDEBUG -std=gnu++17 -o CMakeFiles/structures.dir/src/stack.cpp.o -c /home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/stack.cpp",
+  "file": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/stack.cpp",
+  "output": "CMakeFiles/structures.dir/src/stack.cpp.o"
+},
+{
+  "directory": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build_bench",
+  "command": "/usr/bin/c++  -I/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/include -O3 -DNDEBUG -std=gnu++17 -o CMakeFiles/structures.dir/src/queue.cpp.o -c /home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/queue.cpp",
+  "file": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/queue.cpp",
+  "output": "CMakeFiles/structures.dir/src/queue.cpp.o"
+},
+{
+  "directory": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build_bench",
+  "command": "/usr/bin/c++  -I/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/include -O3 -DNDEBUG -std=gnu++17 -o CMakeFiles/structures.dir/src/array.cpp.o -c /home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/array.cpp",
+  "file": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/array.cpp",
+  "output": "CMakeFiles/structures.dir/src/array.cpp.o"
+},
+{
+  "directory": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build_bench",
+  "command": "/usr/bin/c++  -I/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/include -O3 -DNDEBUG -std=gnu++17 -o CMakeFiles/structures.dir/src/single_list.cpp.o -c /home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/single_list.cpp",
+  "file": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/single_list.cpp",
+  "output": "CMakeFiles/structures.dir/src/single_list.cpp.o"
+},
+{
+  "directory": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build_bench",
+  "command": "/usr/bin/c++  -I/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/include -O3 -DNDEBUG -std=gnu++17 -o CMakeFiles/structures.dir/src/list.cpp.o -c /home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/list.cpp",
+  "file": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/list.cpp",
+  "output": "CMakeFiles/structures.dir/src/list.cpp.o"
+},
+{
+  "directory": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build_bench",
+  "command": "/usr/bin/c++  -I/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/include -O3 -DNDEBUG -std=gnu++17 -o CMakeFiles/structures.dir/src/AVL.cpp.o -c /home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/AVL.cpp",
+  "file": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/AVL.cpp",
+  "output": "CMakeFiles/structures.dir/src/AVL.cpp.o"
+},
+{
+  "directory": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build_bench",
+  "command": "/usr/bin/c++  -I/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/include -O3 -DNDEBUG -std=gnu++17 -o CMakeFiles/structures.dir/src/hash_chaining.cpp.o -c /home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/hash_chaining.cpp",
+  "file": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/src/hash_chaining.cpp",
+  "output": "CMakeFiles/structures.dir/src/hash_chaining.cpp.o"
+},
+{
+  "directory": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build_bench",
+  "command": "/usr/bin/c++  -I/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/include -O3 -DNDEBUG -std=gnu++17 -DGTEST_HAS_PTHREAD=1 -o CMakeFiles/run_tests.dir/tests/test_structures.cpp.o -c /home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/tests/test_structures.cpp",
+  "file": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/tests/test_structures.cpp",
+  "output": "CMakeFiles/run_tests.dir/tests/test_structures.cpp.o"
+},
+{
+  "directory": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/build_bench",
+  "command": "/usr/bin/c++  -I/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/include -O3 -DNDEBUG -std=gnu++17 -o CMakeFiles/run_benchmarks.dir/benchmarks/bench_structures.cpp.o -c /home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/benchmarks/bench_structures.cpp",
+  "file": "/home/idimeshev/peace/2_курс/лабы/lab_work_3/c++/benchmarks/bench_structures.cpp",
+  "output": "CMakeFiles/run_benchmarks.dir/benchmarks/bench_structures.cpp.o"
+}
+]

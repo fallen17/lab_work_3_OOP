@@ -111,7 +111,8 @@ void HashTableChaining::debugPrint() const {
 
 void HashTableChaining::saveText(const std::string& filename) const {
     std::ofstream out(filename);
-    if (!out.is_open()) throw std::runtime_error("Cannot open file for writing");
+    if (!out.is_open()) { throw std::runtime_error("Cannot open file for writing");
+}
 
     int total = 0;
     for (int i = 0; i < capacity; ++i) {
@@ -130,7 +131,8 @@ void HashTableChaining::saveText(const std::string& filename) const {
 
 void HashTableChaining::loadText(const std::string& filename) {
     std::ifstream in(filename);
-    if (!in.is_open()) throw std::runtime_error("Cannot open file for reading");
+    if (!in.is_open()) { throw std::runtime_error("Cannot open file for reading");
+}
 
     for (int i = 0; i < capacity; ++i) {
         Node* curr = buckets[i];
@@ -148,9 +150,11 @@ void HashTableChaining::loadText(const std::string& filename) {
 
     capacity = new_cap;
     buckets = new Node*[capacity];
-    for (int i = 0; i < capacity; ++i) buckets[i] = nullptr;
+    for (int i = 0; i < capacity; ++i) { buckets[i] = nullptr;
+}
 
-    std::string k, v;
+    std::string k;
+    std::string v;
     for (int i = 0; i < total; ++i) {
         if (in >> std::quoted(k) >> std::quoted(v)) {
             insert(k, v);
@@ -160,7 +164,8 @@ void HashTableChaining::loadText(const std::string& filename) {
 
 void HashTableChaining::saveBinary(const std::string& filename) const {
     std::ofstream out(filename, std::ios::binary);
-    if (!out.is_open()) throw std::runtime_error("Cannot open binary file for writing");
+    if (!out.is_open()) { throw std::runtime_error("Cannot open binary file for writing");
+}
 
     uint64_t total = 0;
     for (int i = 0; i < capacity; ++i) {
@@ -175,8 +180,8 @@ void HashTableChaining::saveBinary(const std::string& filename) const {
 
     for (int i = 0; i < capacity; ++i) {
         for (Node* curr = buckets[i]; curr != nullptr; curr = curr->next) {
-            uint64_t klen = (uint64_t)curr->key.size();
-            uint64_t vlen = (uint64_t)curr->value.size();
+            auto klen = (uint64_t)curr->key.size();
+            auto vlen = (uint64_t)curr->value.size();
             out.write((const char*)&klen, sizeof(klen));
             out.write(curr->key.data(), klen);
             out.write((const char*)&vlen, sizeof(vlen));
@@ -187,7 +192,8 @@ void HashTableChaining::saveBinary(const std::string& filename) const {
 
 void HashTableChaining::loadBinary(const std::string& filename) {
     std::ifstream in(filename, std::ios::binary);
-    if (!in.is_open()) throw std::runtime_error("Cannot open binary file for reading");
+    if (!in.is_open()) { throw std::runtime_error("Cannot open binary file for reading");
+}
 
     for (int i = 0; i < capacity; ++i) {
         Node* curr = buckets[i];
@@ -206,17 +212,21 @@ void HashTableChaining::loadBinary(const std::string& filename) {
 
     capacity = new_cap;
     buckets = new Node*[capacity];
-    for (int i = 0; i < capacity; ++i) buckets[i] = nullptr;
+    for (int i = 0; i < capacity; ++i) { buckets[i] = nullptr;
+}
 
     for (uint64_t i = 0; i < total; ++i) {
-        uint64_t klen = 0, vlen = 0;
+        uint64_t klen = 0;
+        uint64_t vlen = 0;
         in.read((char*)&klen, sizeof(klen));
         std::string k(klen, '\0');
-        if (klen > 0) in.read(&k[0], klen);
+        if (klen > 0) { in.read(k.data(), klen);
+}
 
         in.read((char*)&vlen, sizeof(vlen));
         std::string v(vlen, '\0');
-        if (vlen > 0) in.read(&v[0], vlen);
+        if (vlen > 0) { in.read(v.data(), vlen);
+}
 
         insert(k, v);
     }

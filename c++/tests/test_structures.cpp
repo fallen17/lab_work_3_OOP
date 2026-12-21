@@ -204,6 +204,22 @@ TEST(SinglyLinkedListTest, InsertRemoveAndSearch) {
     list.pop_back();
     list.pop_front();
     EXPECT_TRUE(list.empty());
+
+    list.push_back("only");
+    auto* only = list.find_by_value("only");
+    list.remove_after(only);
+    EXPECT_EQ(list.size(), 1);
+
+    singly::SinglyLinkedList::Node fake{"fake", nullptr};
+    list.insert_before(&fake, "nope");
+    list.remove_before(&fake);
+    EXPECT_EQ(list.size(), 1);
+
+    list.push_back("second");
+    list.remove_before(list.find_by_value("second"));
+    EXPECT_EQ(list.size(), 1);
+    EXPECT_EQ(list.get_front(), "second");
+
 }
 
 TEST(SinglyLinkedListTest, CopyAndAssignment) {
@@ -270,6 +286,21 @@ TEST(DoublyLinkedListTest, InsertRemoveAndPrint) {
     EXPECT_TRUE(list.remove_by_value("b"));
     EXPECT_TRUE(list.remove_by_value("f"));
     EXPECT_TRUE(list.empty());
+
+    list.push_back("one");
+    list.push_back("two");
+    EXPECT_TRUE(list.remove_by_value("two"));
+    EXPECT_EQ(list.size(), 1);
+
+    list.pop_back();
+    EXPECT_TRUE(list.empty());
+
+    list.push_back("single");
+    auto* single = list.find("single");
+    list.remove_after(single);
+    list.remove_before(single);
+    EXPECT_EQ(list.size(), 1);
+
 }
 
 TEST(DoublyLinkedListTest, CopyAndAssignment) {
@@ -431,7 +462,52 @@ TEST(SerializationTest, AllStructuresTextAndBinary) {
     const char* files[] = {
         "stack.txt", "stack.bin", "queue.txt", "queue.bin",
         "array.txt", "array.bin", "avl.txt", "avl.bin",
-        "ht.txt", "ht.bin"
+        "ht.txt", "ht.bin", "slist.txt", "slist.bin",
+        "dlist.txt", "dlist.bin"
     };
     for (const char* f : files) std::remove(f);
+
+    singly::SinglyLinkedList sl;
+    sl.push_back("first item");
+    sl.push_back("quoted \"node\"");
+    sl.push_back("");
+    sl.saveText("slist.txt");
+    sl.saveBinary("slist.bin");
+
+    singly::SinglyLinkedList sl_txt, sl_bin;
+    sl_txt.loadText("slist.txt");
+    sl_bin.loadBinary("slist.bin");
+    EXPECT_EQ(sl_txt.size(), 3);
+    EXPECT_EQ(sl_txt.get_front(), "first item");
+    EXPECT_EQ(sl_txt.get_back(), "");
+    EXPECT_EQ(sl_bin.size(), 3);
+    EXPECT_EQ(sl_bin.get_front(), "first item");
+    EXPECT_EQ(sl_bin.get_back(), "");
+
+    EXPECT_THROW(sl.saveText("/nonexistent_dir/slist.txt"), std::runtime_error);
+    EXPECT_THROW(sl_txt.loadText("missing_slist.txt"), std::runtime_error);
+    EXPECT_THROW(sl.saveBinary("/nonexistent_dir/slist.bin"), std::runtime_error);
+    EXPECT_THROW(sl_bin.loadBinary("missing_slist.bin"), std::runtime_error);
+
+    doubly::DoublyLinkedList dl;
+    dl.push_back("alpha beta");
+    dl.push_back("gamma \"delta\"");
+    dl.push_back("");
+    dl.saveText("dlist.txt");
+    dl.saveBinary("dlist.bin");
+
+    doubly::DoublyLinkedList dl_txt, dl_bin;
+    dl_txt.loadText("dlist.txt");
+    dl_bin.loadBinary("dlist.bin");
+    EXPECT_EQ(dl_txt.size(), 3);
+    EXPECT_EQ(dl_txt.get_front(), "alpha beta");
+    EXPECT_EQ(dl_txt.get_back(), "");
+    EXPECT_EQ(dl_bin.size(), 3);
+    EXPECT_EQ(dl_bin.get_front(), "alpha beta");
+    EXPECT_EQ(dl_bin.get_back(), "");
+
+    EXPECT_THROW(dl.saveText("/nonexistent_dir/dlist.txt"), std::runtime_error);
+    EXPECT_THROW(dl_txt.loadText("missing_dlist.txt"), std::runtime_error);
+    EXPECT_THROW(dl.saveBinary("/nonexistent_dir/dlist.bin"), std::runtime_error);
+    EXPECT_THROW(dl_bin.loadBinary("missing_dlist.bin"), std::runtime_error);
 }

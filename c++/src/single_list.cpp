@@ -3,9 +3,9 @@
 #include <stdexcept>
 
 namespace singly {
-    SinglyLinkedList::SinglyLinkedList()  {}
+    SinglyLinkedList::SinglyLinkedList()  = default;
 
-    SinglyLinkedList::SinglyLinkedList(const SinglyLinkedList& other) : head(nullptr), count(0) {
+    SinglyLinkedList::SinglyLinkedList(const SinglyLinkedList& other)  {
         if (other.head == nullptr) {
             return;
         }
@@ -223,7 +223,8 @@ namespace singly {
 
     void SinglyLinkedList::saveText(const std::string& filename) const {
         std::ofstream out(filename);
-        if (!out.is_open()) throw std::runtime_error("Cannot open file for writing");
+        if (!out.is_open()) { throw std::runtime_error("Cannot open file for writing");
+}
 
         out << count << "\n";
         Node* curr = head;
@@ -235,7 +236,8 @@ namespace singly {
 
     void SinglyLinkedList::loadText(const std::string& filename) {
         std::ifstream in(filename);
-        if (!in.is_open()) throw std::runtime_error("Cannot open file for reading");
+        if (!in.is_open()) { throw std::runtime_error("Cannot open file for reading");
+}
 
         clear();
         size_t total = 0;
@@ -251,14 +253,15 @@ namespace singly {
 
     void SinglyLinkedList::saveBinary(const std::string& filename) const {
         std::ofstream out(filename, std::ios::binary);
-        if (!out.is_open()) throw std::runtime_error("Cannot open binary file for writing");
+        if (!out.is_open()) { throw std::runtime_error("Cannot open binary file for writing");
+}
 
-        uint64_t total = (uint64_t)count;
+        auto total = (uint64_t)count;
         out.write((const char*)&total, sizeof(total));
 
         Node* curr = head;
         while (curr != nullptr) {
-            uint64_t len = (uint64_t)curr->data.size();
+            auto len = (uint64_t)curr->data.size();
             out.write((const char*)&len, sizeof(len));
             out.write(curr->data.data(), len);
             curr = curr->next;
@@ -267,7 +270,8 @@ namespace singly {
 
     void SinglyLinkedList::loadBinary(const std::string& filename) {
         std::ifstream in(filename, std::ios::binary);
-        if (!in.is_open()) throw std::runtime_error("Cannot open binary file for reading");
+        if (!in.is_open()) { throw std::runtime_error("Cannot open binary file for reading");
+}
 
         clear();
         uint64_t total = 0;
@@ -277,7 +281,8 @@ namespace singly {
             uint64_t len = 0;
             in.read((char*)&len, sizeof(len));
             std::string val(len, '\0');
-            if (len > 0) in.read(&val[0], len);
+            if (len > 0) { in.read(val.data(), len);
+}
             push_back(val);
         }
     }

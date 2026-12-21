@@ -97,7 +97,8 @@ void Array::print() const {
 
 void Array::saveText(const std::string& filename) const {
     std::ofstream out(filename);
-    if (!out.is_open()) throw std::runtime_error("Cannot open file for writing");
+    if (!out.is_open()) { throw std::runtime_error("Cannot open file for writing");
+}
 
     out << capacity << " " << size << "\n";
     for (size_t i = 0; i < size; ++i) {
@@ -107,7 +108,8 @@ void Array::saveText(const std::string& filename) const {
 
 void Array::loadText(const std::string& filename) {
     std::ifstream in(filename);
-    if (!in.is_open()) throw std::runtime_error("Cannot open file for reading");
+    if (!in.is_open()) { throw std::runtime_error("Cannot open file for reading");
+}
 
     size_t new_cap = 0;
     size_t new_size = 0;
@@ -128,15 +130,16 @@ void Array::loadText(const std::string& filename) {
 
 void Array::saveBinary(const std::string& filename) const {
     std::ofstream out(filename, std::ios::binary);
-    if (!out.is_open()) throw std::runtime_error("Cannot open binary file for writing");
+    if (!out.is_open()) { throw std::runtime_error("Cannot open binary file for writing");
+}
 
-    uint64_t cap64 = (uint64_t)capacity;
-    uint64_t size64 = (uint64_t)size;
+    auto cap64 = (uint64_t)capacity;
+    auto size64 = (uint64_t)size;
     out.write((const char*)&cap64, sizeof(cap64));
     out.write((const char*)&size64, sizeof(size64));
 
     for (size_t i = 0; i < size; ++i) {
-        uint64_t len = (uint64_t)data[i].size();
+        auto len = (uint64_t)data[i].size();
         out.write((const char*)&len, sizeof(len));
         out.write(data[i].data(), len);
     }
@@ -144,7 +147,8 @@ void Array::saveBinary(const std::string& filename) const {
 
 void Array::loadBinary(const std::string& filename) {
     std::ifstream in(filename, std::ios::binary);
-    if (!in.is_open()) throw std::runtime_error("Cannot open binary file for reading");
+    if (!in.is_open()) { throw std::runtime_error("Cannot open binary file for reading");
+}
 
     uint64_t cap64 = 0;
     uint64_t size64 = 0;
@@ -160,7 +164,8 @@ void Array::loadBinary(const std::string& filename) {
         uint64_t len = 0;
         in.read((char*)&len, sizeof(len));
         std::string val(len, '\0');
-        if (len > 0) in.read(&val[0], len);
+        if (len > 0) { in.read(val.data(), len);
+}
         push_back(val);
     }
 }

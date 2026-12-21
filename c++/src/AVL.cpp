@@ -4,7 +4,7 @@
 #include <stdexcept>
 
 namespace AVL {
-    AVLTree::AVLTree()  {}
+    AVLTree::AVLTree()  = default;
 
     AVLTree::AVLTree(const AVLTree& other)
         : root(copyTree(other.root)), count(other.count) {}
@@ -46,7 +46,7 @@ namespace AVL {
         return (node != nullptr) ? node->height : 0;
     }
 
-    int AVLTree::getBalance(Node* node) const {
+    int AVLTree::getBalance(Node* node) {
         return (node != nullptr) ? getHeight(node->left) - getHeight(node->right) : 0;
     }
 
@@ -236,7 +236,8 @@ namespace AVL {
     }
 
     void AVLTree::saveTextNode(Node* node, std::ofstream& out) const {
-        if (node == nullptr) return;
+        if (node == nullptr) { return;
+}
         out << node->value << " ";
         saveTextNode(node->left, out);
         saveTextNode(node->right, out);
@@ -244,7 +245,8 @@ namespace AVL {
 
     void AVLTree::saveText(const std::string& filename) const {
         std::ofstream out(filename);
-        if (!out.is_open()) throw std::runtime_error("Cannot open file for writing");
+        if (!out.is_open()) { throw std::runtime_error("Cannot open file for writing");
+}
 
         out << count << "\n";
         saveTextNode(root, out);
@@ -253,7 +255,8 @@ namespace AVL {
 
     void AVLTree::loadText(const std::string& filename) {
         std::ifstream in(filename);
-        if (!in.is_open()) throw std::runtime_error("Cannot open file for reading");
+        if (!in.is_open()) { throw std::runtime_error("Cannot open file for reading");
+}
 
         clear();
         size_t total = 0;
@@ -268,7 +271,8 @@ namespace AVL {
     }
 
     void AVLTree::saveBinaryNode(Node* node, std::ofstream& out) const {
-        if (node == nullptr) return;
+        if (node == nullptr) { return;
+}
         int val = node->value;
         out.write((const char*)&val, sizeof(val));
         saveBinaryNode(node->left, out);
@@ -277,16 +281,18 @@ namespace AVL {
 
     void AVLTree::saveBinary(const std::string& filename) const {
         std::ofstream out(filename, std::ios::binary);
-        if (!out.is_open()) throw std::runtime_error("Cannot open binary file for writing");
+        if (!out.is_open()) { throw std::runtime_error("Cannot open binary file for writing");
+}
 
-        uint64_t total = (uint64_t)count;
+        auto total = (uint64_t)count;
         out.write((const char*)&total, sizeof(total));
         saveBinaryNode(root, out);
     }
 
     void AVLTree::loadBinary(const std::string& filename) {
         std::ifstream in(filename, std::ios::binary);
-        if (!in.is_open()) throw std::runtime_error("Cannot open binary file for reading");
+        if (!in.is_open()) { throw std::runtime_error("Cannot open binary file for reading");
+}
 
         clear();
         uint64_t total = 0;

@@ -24,8 +24,8 @@ namespace AVL {
         size_t count{0};
 
         static int getHeight(Node* node) ;
-        int getBalance(Node* node) const;
-        void updateHeight(Node* node);
+        static int getBalance(Node* node) ;
+        static void updateHeight(Node* node);
         static Node* findMin(Node* node) ;
 
         Node* rotateLeft(Node* x);
